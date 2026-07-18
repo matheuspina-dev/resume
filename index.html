@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Matheus Pina — Software Engineering intern candidate. Full-stack, systems, and data projects."
+    />
+    <title>Matheus Pina — Software Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+    <header class="nav" id="nav">
+      <a href="#top" class="nav__brand">MP<span>.</span></a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#about" data-i18n="nav.about">About</a>
+        <a href="#projects" data-i18n="nav.projects">Projects</a>
+        <a href="#skills" data-i18n="nav.skills">Skills</a>
+        <a href="#contact" data-i18n="nav.contact">Contact</a>
+      </nav>
+      <div class="nav__actions">
+        <label class="lang" title="Change language">
+          <span class="lang__icon" aria-hidden="true">🌐</span>
+          <select id="lang-select" aria-label="Change language">
+            <option value="en">EN</option>
+            <option value="pt">PT-BR</option>
+            <option value="es">ES</option>
+          </select>
+        </label>
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Toggle color theme"
+          title="Toggle theme"
+        >
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+        <button
+          id="print-btn"
+          class="btn btn--sm"
+          title="Download / print resume"
+          data-i18n="nav.resume"
+        >
+          Resume ↓
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div class="hero__inner">
+          <p class="hero__eyebrow" data-i18n="hero.eyebrow">Hi, my name is</p>
+          <h1 class="hero__name">Matheus Pina.</h1>
+          <h2 class="hero__tagline">
+            <span data-i18n="hero.taglinePrefix">I build </span
+            ><span id="typed" class="typed"></span>
+          </h2>
+          <p class="hero__lead" data-i18n-html="hero.lead">
+            Software engineering student seeking
+            <strong>internship</strong> opportunities. I like turning messy
+            problems into clean, reliable systems — from full-stack web apps to
+            batch-processing engines.
+          </p>
+          <div class="hero__cta">
+            <a
+              href="#projects"
+              class="btn btn--primary"
+              data-i18n="hero.ctaWork"
+              >View my work</a
+            >
+            <a
+              href="mailto:matheuspina.dev@gmail.com"
+              class="btn"
+              data-i18n="hero.ctaContact"
+              >Get in touch</a
+            >
+          </div>
+          <ul class="hero__stats" aria-label="Quick stats">
+            <li>
+              <strong data-count="3">0</strong
+              ><span data-i18n="stats.projects">shipped projects</span>
+            </li>
+            <li>
+              <strong data-count="4">0</strong
+              ><span data-i18n="stats.languages">languages</span>
+            </li>
+            <li>
+              <strong data-count="100" data-suffix="%">0</strong
+              ><span data-i18n="stats.ownership">ownership mindset</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ABOUT -->
+      <section class="section" id="about">
+        <h2 class="section__title">
+          <span class="section__num">01.</span>
+          <span data-i18n="about.title">About me</span>
+        </h2>
+        <div class="about">
+          <div class="about__text">
+            <p data-i18n="about.p1">
+              I'm a developer who enjoys the full journey of a product —
+              designing the data model, writing the business logic, and
+              polishing the interface until it feels effortless.
+            </p>
+            <p data-i18n-html="about.p2">
+              My recent work spans three very different worlds: a multi-tenant
+              <strong>SaaS invoicing platform</strong>, a full-stack
+              <strong>task management dashboard</strong>, and a
+              <strong>COBOL batch payment engine</strong>. That range taught me
+              to adapt quickly and care about correctness, whether the stack is
+              5 years old or 50.
+            </p>
+            <p data-i18n="about.techIntro">
+              Technologies I've been working with recently:
+            </p>
+            <ul class="about__tech" role="list">
+              <li>TypeScript / React 19</li>
+              <li>Next.js 16</li>
+              <li>Node.js / Express</li>
+              <li>PostgreSQL / Prisma</li>
+              <li>MongoDB / Mongoose</li>
+              <li>COBOL (GnuCOBOL)</li>
+            </ul>
+          </div>
+          <div class="about__card">
+            <div class="about__avatar" aria-hidden="true">MP</div>
+            <p class="about__quote" data-i18n="about.quote">
+              "Ship it, measure it, improve it."
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="section" id="projects">
+        <h2 class="section__title">
+          <span class="section__num">02.</span>
+          <span data-i18n="projects.title">Featured projects</span>
+        </h2>
+
+        <div
+          class="filters"
+          role="group"
+          aria-label="Filter projects by technology"
+        >
+          <button
+            class="chip is-active"
+            data-filter="all"
+            data-i18n="filter.all"
+          >
+            All
+          </button>
+          <button
+            class="chip"
+            data-filter="fullstack"
+            data-i18n="filter.fullstack"
+          >
+            Full-stack
+          </button>
+          <button class="chip" data-filter="typescript">TypeScript</button>
+          <button class="chip" data-filter="react">React</button>
+          <button class="chip" data-filter="cobol">COBOL</button>
+        </div>
+
+        <div class="projects" id="projects-grid">
+          <!-- Tanager Invoicing -->
+          <article class="project" data-tags="fullstack typescript nextjs">
+            <div class="project__top">
+              <span class="project__folder" aria-hidden="true">📁</span>
+              <div class="project__links">
+                <a
+                  href="https://github.com/matheuspina-dev/tanager-invoicing"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Tanager Invoicing on GitHub"
+                  >GitHub ↗</a
+                >
+              </div>
+            </div>
+            <h3 class="project__title">Tanager Invoicing</h3>
+            <p class="project__desc" data-i18n="proj.tanager">
+              Multi-tenant invoicing &amp; job-management SaaS for small service
+              businesses. Automated PDF billing, payment lifecycle tracking, and
+              strict per-company data isolation. Includes a read-only demo mode.
+            </p>
+            <ul class="project__stack" role="list">
+              <li>Next.js 16</li>
+              <li>TypeScript</li>
+              <li>PostgreSQL</li>
+              <li>Prisma</li>
+              <li>NextAuth</li>
+              <li>pdf-lib</li>
+            </ul>
+          </article>
+
+          <!-- Task Manager Fullstack -->
+          <article class="project" data-tags="fullstack react typescript">
+            <div class="project__top">
+              <span class="project__folder" aria-hidden="true">📁</span>
+              <div class="project__links">
+                <a
+                  href="https://github.com/matheuspina-dev/task-manager-fullstack"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="Task Manager on GitHub"
+                  >GitHub ↗</a
+                >
+              </div>
+            </div>
+            <h3 class="project__title">Task Manager Dashboard</h3>
+            <p class="project__desc" data-i18n="proj.task">
+              Full-stack task dashboard with secure auth, CRUD, and a stats
+              panel for completion and priority metrics. Decoupled React client
+              + Express API, containerized with Docker.
+            </p>
+            <ul class="project__stack" role="list">
+              <li>React 19</li>
+              <li>Express 5</li>
+              <li>MongoDB</li>
+              <li>Passport/JWT</li>
+              <li>Docker</li>
+            </ul>
+          </article>
+
+          <!-- COBOL Payment System -->
+          <article class="project" data-tags="cobol systems">
+            <div class="project__top">
+              <span class="project__folder" aria-hidden="true">📁</span>
+              <div class="project__links">
+                <a
+                  href="https://github.com/matheuspina-dev/cobol-payment-system"
+                  target="_blank"
+                  rel="noopener"
+                  aria-label="COBOL Payment System on GitHub"
+                  >GitHub ↗</a
+                >
+              </div>
+            </div>
+            <h3 class="project__title">COBOL Payment System</h3>
+            <p class="project__desc" data-i18n="proj.cobol">
+              Batch engine that reconciles financial transactions against a
+              master ledger, validating debits/credits against global config
+              rules and producing audit reports (approved, rejected, summary).
+            </p>
+            <ul class="project__stack" role="list">
+              <li>COBOL</li>
+              <li>GnuCOBOL</li>
+              <li>Shell</li>
+              <li>Batch processing</li>
+            </ul>
+          </article>
+        </div>
+        <p
+          class="projects__empty"
+          id="projects-empty"
+          hidden
+          data-i18n="projects.empty"
+        >
+          No projects match that filter.
+        </p>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="section" id="skills">
+        <h2 class="section__title">
+          <span class="section__num">03.</span>
+          <span data-i18n="skills.title">Skills</span>
+        </h2>
+        <div class="skills">
+          <div class="skills__group">
+            <h3 data-i18n="skills.languages">Languages</h3>
+            <ul role="list">
+              <li>TypeScript</li>
+              <li>JavaScript</li>
+              <li>SQL</li>
+              <li>COBOL</li>
+            </ul>
+          </div>
+          <div class="skills__group">
+            <h3 data-i18n="skills.frontend">Frontend</h3>
+            <ul role="list">
+              <li>React</li>
+              <li>Next.js</li>
+              <li>Tailwind CSS</li>
+              <li>Vite</li>
+            </ul>
+          </div>
+          <div class="skills__group">
+            <h3 data-i18n="skills.backend">Backend &amp; Data</h3>
+            <ul role="list">
+              <li>Node.js / Express</li>
+              <li>PostgreSQL / Prisma</li>
+              <li>MongoDB / Mongoose</li>
+              <li>REST APIs</li>
+            </ul>
+          </div>
+          <div class="skills__group">
+            <h3 data-i18n="skills.tooling">Tooling</h3>
+            <ul role="list">
+              <li>Git &amp; GitHub</li>
+              <li>Docker</li>
+              <li>Vitest / Jest</li>
+              <li>CI/CD</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section class="section section--contact" id="contact">
+        <h2 class="section__title section__title--center">
+          <span class="section__num">04.</span>
+          <span data-i18n="contact.title">Get in touch</span>
+        </h2>
+        <p class="contact__lead" data-i18n="contact.lead">
+          I'm actively looking for internship roles. If you think I'd be a good
+          fit for your team, my inbox is always open.
+        </p>
+        <div class="contact__actions">
+          <a
+            href="mailto:matheuspina.dev@gmail.com"
+            class="btn btn--primary"
+            data-i18n="contact.hello"
+            >Say hello</a
+          >
+          <button
+            id="copy-email"
+            class="btn"
+            data-email="matheuspina.dev@gmail.com"
+            data-i18n="contact.copy"
+          >
+            Copy email
+          </button>
+          <a
+            href="https://github.com/matheuspina-dev"
+            target="_blank"
+            rel="noopener"
+            class="btn"
+            >GitHub ↗</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        <span data-i18n="footer.built">Built by Matheus Pina · </span
+        ><span id="year"></span>
+      </p>
+      <p class="footer__note" data-i18n="footer.note">
+        Designed &amp; coded from scratch — no templates.
+      </p>
+    </footer>
+
+    <script src="i18n.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
