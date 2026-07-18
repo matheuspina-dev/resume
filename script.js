@@ -85,8 +85,10 @@
 
   /* ---------- Print / download resume ---------- */
   var printBtn = document.getElementById("print-btn");
+  var prepareForPrint = function () {};
   if (printBtn)
     printBtn.addEventListener("click", function () {
+      prepareForPrint();
       window.print();
     });
 
@@ -101,6 +103,7 @@
   /* ---------- Typing animation (language-aware) ---------- */
   var typed = document.getElementById("typed");
   var typingTimer = null;
+  var typedState = { phrases: [], pi: 0, ci: 0, deleting: false };
 
   function currentPhrases() {
     var dict = I18N[currentLang] || {};
@@ -121,30 +124,51 @@
         var dict = I18N[currentLang] || {};
         typed.textContent = dict.typedStatic || "things that work.";
       };
+      prepareForPrint = function () {
+        var dict = I18N[currentLang] || {};
+        typed.textContent = dict.typedStatic || "things that work.";
+      };
     } else {
       restartTyping = function () {
         if (typingTimer) clearTimeout(typingTimer);
-        var phrases = currentPhrases();
-        var pi = 0,
-          ci = 0,
-          deleting = false;
+        typedState.phrases = currentPhrases();
+        typedState.pi = 0;
+        typedState.ci = 0;
+        typedState.deleting = false;
         (function tick() {
-          var word = phrases[pi];
-          typed.textContent = word.substring(0, ci);
-          if (!deleting && ci < word.length) {
-            ci++;
-          } else if (deleting && ci > 0) {
-            ci--;
+          var word = typedState.phrases[typedState.pi];
+          typed.textContent = word.substring(0, typedState.ci);
+          if (!typedState.deleting && typedState.ci < word.length) {
+            typedState.ci++;
+          } else if (typedState.deleting && typedState.ci > 0) {
+            typedState.ci--;
           } else {
-            deleting = !deleting;
-            if (!deleting) pi = (pi + 1) % phrases.length;
+            typedState.deleting = !typedState.deleting;
+            if (!typedState.deleting)
+              typedState.pi = (typedState.pi + 1) % typedState.phrases.length;
           }
           typingTimer = setTimeout(
             tick,
-            deleting ? 45 : ci === word.length ? 1400 : 90,
+            typedState.deleting
+              ? 45
+              : typedState.ci === word.length
+                ? 1400
+                : 90,
           );
         })();
       };
+
+      prepareForPrint = function () {
+        if (typingTimer) clearTimeout(typingTimer);
+        typedState.phrases = typedState.phrases.length
+          ? typedState.phrases
+          : currentPhrases();
+        typed.textContent = typedState.phrases[0] || "";
+        typed.style.borderRight = "none";
+      };
+
+      window.addEventListener("beforeprint", prepareForPrint);
+      window.addEventListener("afterprint", restartTyping);
     }
   }
 
