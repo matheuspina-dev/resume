@@ -32,7 +32,7 @@ window.I18N = {
     "proj.task":
       "Full-stack task dashboard with secure auth, CRUD, and a stats panel for completion and priority metrics. Decoupled React client + Express API, containerized with Docker.",
     "proj.cobol":
-      "Batch engine that reconciles financial transactions against a master ledger, validating debits/credits against global config rules and producing audit reports (approved, rejected, summary).",
+      "Batch engine that loads accounts into memory, validates debits/credits against balances, updates running balances, and produces approved, rejected, and summary reports.",
     "projects.empty": "No projects match that filter.",
     "skills.title": "Skills",
     "skills.languages": "Languages",
@@ -89,7 +89,7 @@ window.I18N = {
     "proj.task":
       "Painel de tarefas full-stack com autenticação segura, CRUD e um painel de estatísticas de conclusão e prioridade. Cliente React desacoplado + API Express, conteinerizado com Docker.",
     "proj.cobol":
-      "Motor em lote que concilia transações financeiras com um razão mestre, validando débitos/créditos contra regras de configuração globais e gerando relatórios de auditoria (aprovados, rejeitados, resumo).",
+      "Motor em lote que carrega contas na memória, valida débitos/créditos contra saldos, atualiza os saldos e gera relatórios de aprovados, rejeitados e resumo.",
     "projects.empty": "Nenhum projeto corresponde a esse filtro.",
     "skills.title": "Habilidades",
     "skills.languages": "Linguagens",
@@ -147,7 +147,7 @@ window.I18N = {
     "proj.task":
       "Panel de tareas full-stack con autenticación segura, CRUD y un panel de estadísticas de finalización y prioridad. Cliente React desacoplado + API Express, contenerizado con Docker.",
     "proj.cobol":
-      "Motor por lotes que concilia transacciones financieras contra un libro mayor maestro, validando débitos/créditos contra reglas de configuración globales y generando informes de auditoría (aprobados, rechazados, resumen).",
+      "Motor por lotes que carga cuentas en memoria, valida débitos/créditos contra saldos, actualiza los saldos y genera informes de aprobados, rechazados y resumen.",
     "projects.empty": "Ningún proyecto coincide con ese filtro.",
     "skills.title": "Habilidades",
     "skills.languages": "Lenguajes",

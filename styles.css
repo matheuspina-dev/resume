@@ -480,6 +480,14 @@ a:hover {
   font-family: var(--mono);
 }
 
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: var(--shadow);
+}
+
 /* SKILLS */
 .skills {
   display: grid;
