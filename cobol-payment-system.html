@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="COBOL batch payment processor — validates transactions, updates balances, and produces audit reports."
+    />
+    <title>COBOL Payment System — Matheus Pina</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .project-page {
+        max-width: var(--maxw);
+        margin: 0 auto;
+        padding: 60px clamp(20px, 5vw, 40px);
+      }
+      .project-page__back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--mono);
+        font-size: 0.85rem;
+        margin-bottom: 30px;
+      }
+      .project-page__header {
+        margin-bottom: 40px;
+      }
+      .project-page__title {
+        font-size: clamp(1.8rem, 5vw, 2.8rem);
+        margin-bottom: 14px;
+      }
+      .project-page__subtitle {
+        color: var(--text-dim);
+        max-width: 680px;
+        font-size: 1.05rem;
+      }
+      .project-page__tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 22px 0 28px;
+      }
+      .project-page__tag {
+        font-family: var(--mono);
+        font-size: 0.78rem;
+        color: var(--accent);
+        border: 1px solid var(--border);
+        border-radius: 20px;
+        padding: 6px 14px;
+      }
+      .code-block {
+        background: var(--bg-alt);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px 22px;
+        overflow-x: auto;
+        font-family: var(--mono);
+        font-size: 0.85rem;
+        color: var(--text);
+        margin: 14px 0 28px;
+        line-height: 1.5;
+      }
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+      }
+      .feature-list {
+        list-style: none;
+      }
+      .feature-list li {
+        position: relative;
+        padding-left: 22px;
+        margin-bottom: 10px;
+      }
+      .feature-list li::before {
+        content: "▹";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+      }
+      .note {
+        color: var(--text-dim);
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+      }
+      .section-subtitle {
+        color: var(--accent);
+        font-family: var(--mono);
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="nav" id="nav">
+      <a href="index.html" class="nav__brand">MP<span>.</span></a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="index.html#about">About</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav__actions">
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          aria-label="Toggle color theme"
+          title="Toggle theme"
+        >
+          <span class="theme-icon" aria-hidden="true">🌙</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="main" class="project-page">
+      <a class="project-page__back" href="index.html#projects">← Back to projects</a>
+
+      <div class="project-page__header">
+        <h1 class="project-page__title">COBOL Payment System</h1>
+        <p class="project-page__subtitle">
+          A command-line batch processor that reconciles payment transactions
+          against a master account ledger, validates business rules, and
+          produces audit-ready reports.
+        </p>
+        <div class="project-page__tags">
+          <span class="project-page__tag">COBOL 85</span>
+          <span class="project-page__tag">GnuCOBOL</span>
+          <span class="project-page__tag">Batch processing</span>
+          <span class="project-page__tag">File I/O</span>
+          <span class="project-page__tag">Financial systems</span>
+        </div>
+        <a
+          href="https://github.com/matheuspina-dev/cobol-payment-system"
+          target="_blank"
+          rel="noopener"
+          class="btn"
+          >View source on GitHub ↗</a
+        >
+      </div>
+
+      <section class="card" style="margin-bottom: 30px">
+        <p class="section-subtitle">01. What it does</p>
+        <p>
+          The program loads accounts from a sequential file, reads a list of
+          transactions, and validates each one. Approved debits and credits
+          update balances in memory; at the end the program writes the updated
+          ledger, an approved list, a rejected list with reason codes, and a
+          summary report.
+        </p>
+      </section>
+
+      <section class="card" style="margin-bottom: 30px">
+        <p class="section-subtitle">02. Features</p>
+        <ul class="feature-list">
+          <li>Loads accounts into an in-memory table for fast lookups</li>
+          <li>Reads transactions from a plain-text CSV-style file</li>
+          <li>Rejects unknown accounts</li>
+          <li>Rejects invalid transaction types (only DEBIT/CREDIT allowed)</li>
+          <li>Prevents overdraft debits with balance checks</li>
+          <li>Writes approved transactions with the new balance</li>
+          <li>Persists the updated account ledger to a new file</li>
+          <li>Generates a summary report of total, approved, and rejected</li>
+        </ul>
+      </section>
+
+      <div class="grid-2">
+        <section class="card">
+          <p class="section-subtitle">03. Sample input</p>
+          <p class="note">ACCOUNTS.TXT</p>
+          <pre class="code-block">000001,1000
+000002,300
+000003,50</pre>
+
+          <p class="note">TRANSACTIONS.TXT</p>
+          <pre class="code-block">000001,DEBIT,200
+000002,CREDIT,500
+000003,DEBIT,99999
+000004,DEBIT,100
+000002,INVALID,50</pre>
+        </section>
+
+        <section class="card">
+          <p class="section-subtitle">04. Sample output</p>
+          <p class="note">APPROVED.TXT</p>
+          <pre class="code-block">APPROVED: 000001 NEW BALANCE: 000000800
+APPROVED: 000002 NEW BALANCE: 000000800</pre>
+
+          <p class="note">REJECTED.TXT</p>
+          <pre class="code-block">REJECTED: 000003 REASON: EXCEEDS MAX DEBIT
+REJECTED: 000004 REASON: ACCOUNT NOT FOUND
+REJECTED: 000002 REASON: INVALID TRANSACTION TYPE</pre>
+
+          <p class="note">ACCOUNTS-UPDATED.TXT</p>
+          <pre class="code-block">000001,000000800
+000002,000000800
+000003,000000050</pre>
+
+          <p class="note">REPORT.TXT</p>
+          <pre class="code-block">TOTAL TRANSACTIONS: 000005
+TOTAL APPROVED:     000002
+TOTAL REJECTED:     000003</pre>
+        </section>
+      </div>
+
+      <section class="card" style="margin-top: 30px">
+        <p class="section-subtitle">05. Run it locally</p>
+        <p>
+          Because COBOL is compiled and runs on the command line, this project is
+          meant to be cloned and run locally.
+        </p>
+        <pre class="code-block"># Clone the repo
+git clone https://github.com/matheuspina-dev/cobol-payment-system.git
+cd cobol-payment-system
+
+# Generate sample data (optional)
+python generate_data.py
+
+# Windows
+cobc -x src\PAYMENTPROC.cob -o PAYMENTPROC.exe
+PAYMENTPROC.exe
+
+# Linux / macOS
+cobc -x src/PAYMENTPROC.cob -o PAYMENTPROC
+./PAYMENTPROC</pre>
+      </section>
+
+      <section class="card" style="margin-top: 30px">
+        <p class="section-subtitle">06. Why it matters</p>
+        <p>
+          Batch payment processing is still a core workload in banks, insurance
+          companies, and government agencies. COBOL developers who understand
+          file handling, in-memory table processing, validation, and reporting
+          are in demand for maintaining and modernizing these critical systems.
+        </p>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Built by Matheus Pina · <span id="year"></span></p>
+      <p class="footer__note">Designed &amp; coded from scratch — no templates.</p>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
